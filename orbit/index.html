@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit · Ruthvik's Playground</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪐</text></svg>" />
+  <style>:root { --accent: #7dd3fc; }</style>
+</head>
+<body>
+  <header class="gamebar">
+    <a href="../">← playground</a>
+    <span class="gamebar__title">🪐 Orbit</span>
+    <a href="https://sagiruthvik.github.io/portfolio/" target="_blank" rel="noopener" title="Who made this?">portfolio ↗</a>
+  </header>
+  <div class="gamehud">
+    <p class="gamehud__hint">Drag anywhere to slingshot a planet around the star. Longer drag = faster launch.</p>
+    <div class="gamehud__controls">
+      <span class="gstat">planets <b id="count">0</b> · eaten <b id="eaten">0</b></span>
+      <button class="gbtn" id="chaosBtn">+10 chaos</button>
+      <button class="gbtn is-on" id="trailsBtn">trails</button>
+      <button class="gbtn" id="clearBtn">clear</button>
+    </div>
+  </div>
+  <main class="gamestage">
+    <canvas id="game"></canvas>
+  </main>
+  <script type="module" src="/src/games/orbit.js"></script>
+</body>
+</html>

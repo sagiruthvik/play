@@ -1,0 +1,153 @@
+/* ============================================================
+   Shared chrome for all playground games
+   Each game sets --accent on :root (via its own <style>).
+   ============================================================ */
+
+:root {
+  --bg: #0c0714;
+  --panel: rgba(255, 255, 255, 0.05);
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #f4f0ff;
+  --text-dim: #b1a7cc;
+  --accent: #ffd166;
+  --font: 'Fredoka Variable', 'Fredoka', system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+}
+
+/* top bar */
+.gamebar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem clamp(0.8rem, 2.5vw, 1.6rem);
+  border-bottom: 2px solid var(--line);
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 10;
+}
+.gamebar a {
+  color: var(--text-dim); text-decoration: none;
+  font-weight: 500; font-size: 0.95rem;
+  padding: 0.35rem 0.8rem; border-radius: 999px;
+  border: 2px solid transparent;
+  transition: color .2s, border-color .2s, transform .2s;
+  white-space: nowrap;
+}
+.gamebar a:hover {
+  color: var(--text); border-color: var(--line);
+  transform: translateY(-2px);
+}
+.gamebar__title {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 600; letter-spacing: 0.01em;
+  color: var(--accent);
+  display: flex; align-items: center; gap: 0.5rem;
+  text-shadow: 0 0 24px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* instructions + controls row */
+.gamehud {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 0.6rem 1.25rem;
+  padding: 0.6rem clamp(0.8rem, 2.5vw, 1.6rem);
+  font-size: 0.9rem; color: var(--text-dim);
+  z-index: 10;
+}
+.gamehud__hint { flex: 1 1 240px; min-width: 200px; }
+.gamehud__controls {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+}
+
+.gbtn {
+  font-family: var(--font); font-weight: 600; font-size: 0.88rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 0.42rem 1rem;
+  cursor: pointer;
+  transition: transform .15s, background .2s, border-color .2s, box-shadow .2s;
+}
+.gbtn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.gbtn:active { transform: translateY(1px) scale(0.97); }
+.gbtn.is-on {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  border-color: var(--accent);
+}
+.gbtn--primary {
+  background: var(--accent); color: #1a1024;
+  border-color: var(--accent);
+}
+
+.gstat {
+  font-variant-numeric: tabular-nums;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 0.42rem 1rem;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+.gstat b { color: var(--accent); }
+
+.gamehud input[type="range"] {
+  accent-color: var(--accent);
+  width: 110px;
+}
+.gamehud label {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-size: 0.85rem;
+}
+.gamehud select {
+  font-family: var(--font);
+  background: var(--panel); color: var(--text);
+  border: 2px solid var(--line); border-radius: 999px;
+  padding: 0.4rem 0.75rem; font-size: 0.85rem;
+}
+
+/* main play area */
+.gamestage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.gamestage canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+
+/* overlay message panels (game over, start screens…) */
+.goverlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; gap: 1rem;
+  background: rgba(6, 3, 12, 0.82);
+  backdrop-filter: blur(6px);
+  z-index: 5;
+  padding: 1.5rem;
+}
+.goverlay.is-hidden { display: none; }
+.goverlay h2 {
+  font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 700;
+  color: var(--accent);
+}
+.goverlay p { color: var(--text-dim); max-width: 460px; font-size: 1.05rem; }
+.goverlay .big { font-size: clamp(2.6rem, 8vw, 4.5rem); font-weight: 700; color: var(--text); }

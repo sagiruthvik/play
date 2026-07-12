@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruthvik's Playground</title>
+  <meta name="description" content="All aboard the Playground Express — seven tiny interactive worlds. Zero productivity guaranteed." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚂</text></svg>" />
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header class="hero">
+    <p class="hero__top">
+      <a class="hero__back" href="https://sagiruthvik.github.io/portfolio/" target="_blank" rel="noopener">← serious mode: my portfolio</a>
+    </p>
+    <h1 class="hero__title" id="bouncyTitle">RUTHVIK'S PLAYGROUND</h1>
+    <p class="hero__sub">🚂 all aboard the playground express — seven stops, zero productivity</p>
+    <p class="hero__hint">scroll to drive the train ↓</p>
+  </header>
+
+  <!-- ============ THE NIGHT TRAIN ============ -->
+  <div class="journey" id="journey">
+    <section class="scene" id="scene" aria-label="The Playground Express — a train where every carriage is a game">
+      <div class="sky" id="sky" aria-hidden="true">
+        <span class="moon"></span>
+        <span class="shooting-star"></span>
+      </div>
+      <div class="layer layer--far" id="layerFar" aria-hidden="true"></div>
+      <div class="layer layer--mid" id="layerMid" aria-hidden="true"></div>
+      <div class="layer layer--track" id="layerTrack">
+        <div class="train" id="train">
+          <span class="platform-sign">
+            <b>PLAYGROUND CENTRAL</b>
+            <i>platform 7¾ · mind the fun gap</i>
+          </span>
+          <span class="loco" aria-hidden="true">
+            <span class="loco__chimney" id="chimney"></span>
+            <span class="loco__dome"></span>
+            <span class="loco__boiler">
+              <span class="loco__light"></span>
+              <b>SR&nbsp;EXPRESS</b>
+            </span>
+            <span class="loco__cab"></span>
+            <span class="loco__catcher"></span>
+            <span class="cart__wheels loco__wheels">
+              <b class="wheel wheel--big"></b><b class="wheel"></b><b class="wheel"></b>
+            </span>
+          </span>
+          <!-- carriages injected by hub.js -->
+          <span class="end-sign">
+            <b>END OF THE LINE</b>
+            <i>more carriages someday™</i>
+          </span>
+        </div>
+      </div>
+      <div class="scene__hud">
+        <button class="scene__arrow" id="arrowL" aria-label="Drive train backwards">←</button>
+        <p>scroll, drag or use ← → to drive · <b>click a carriage to board</b> (opens a new tab)</p>
+        <button class="scene__arrow" id="arrowR" aria-label="Drive train forwards">→</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ DEPARTURES BOARD ============ -->
+  <section class="station">
+    <h2 class="station__title">— departures —</h2>
+    <div class="board" id="board" aria-label="All games — departures board">
+      <div class="board__head">
+        <span>time</span><span>destination</span><span>platform</span><span>status</span>
+      </div>
+      <!-- rows injected by hub.js -->
+    </div>
+    <p class="station__note">all services depart immediately · no tickets required · delays caused by fun only</p>
+  </section>
+
+  <footer class="foot">
+    <p>conducted with too much free time by
+      <a href="https://sagiruthvik.github.io/portfolio/" target="_blank" rel="noopener">Sagi Ruthvik</a>
+    </p>
+    <p class="foot__links">
+      <a href="https://github.com/sagiruthvik/play" target="_blank" rel="noopener">source</a> ·
+      <a href="https://sagiruthvik.github.io/portfolio/" target="_blank" rel="noopener">portfolio</a>
+    </p>
+  </footer>
+
+  <script type="module" src="/src/hub.js"></script>
+</body>
+</html>

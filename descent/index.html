@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Descent · Ruthvik's Playground</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌋</text></svg>" />
+  <style>
+    :root { --accent: #fdba74; --shaftW: clamp(56px, 9vw, 92px); }
+
+    /* this page scrolls: undo the app-shell layout from shared.css */
+    html { background: #0b1026; height: auto; }
+    body { overflow-y: auto; overflow-x: hidden; display: block; height: auto; min-height: 100vh; }
+    .gamebar {
+      position: sticky; top: 0;
+      background: rgba(8, 6, 16, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* scroll-driven background + night sky at the surface */
+    .dbg { position: fixed; inset: 0; z-index: -2; background: #0b1026; }
+    .dbg::after {
+      content: ''; position: absolute; inset: 0;
+      opacity: var(--stars, 1);
+      background-repeat: no-repeat;
+      background-image:
+        radial-gradient(2px 2px at 6vw 12vh, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 18vw 30vh, #ffe9c9, transparent),
+        radial-gradient(2px 2px at 31vw 8vh, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 44vw 22vh, #cfe6ff, transparent),
+        radial-gradient(2px 2px at 58vw 15vh, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 69vw 33vh, #ffe9c9, transparent),
+        radial-gradient(2px 2px at 78vw 6vh, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 88vw 26vh, #cfe6ff, transparent),
+        radial-gradient(2px 2px at 94vw 14vh, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 12vw 45vh, #fff, transparent),
+        radial-gradient(2px 2px at 85vw 42vh, #ffe9c9, transparent);
+    }
+
+    /* heat shimmer near the core (opacity driven by scroll) */
+    .shimmer {
+      position: fixed; inset: 0; z-index: -1;
+      pointer-events: none; opacity: 0;
+      background:
+        radial-gradient(60% 50% at 50% 112%, rgba(255, 210, 130, 0.6), transparent 70%),
+        radial-gradient(42% 36% at 28% 104%, rgba(255, 240, 200, 0.45), transparent 70%),
+        radial-gradient(42% 36% at 74% 106%, rgba(255, 190, 110, 0.45), transparent 70%);
+    }
+
+    /* the borehole */
+    .borehole { position: relative; }
+    .shaft {
+      position: absolute; top: 0; bottom: 0; left: 50%; z-index: 1;
+      width: var(--shaftW); transform: translateX(-50%);
+      background:
+        repeating-linear-gradient(90deg, transparent 0 10px, rgba(255, 255, 255, 0.03) 10px 12px),
+        rgba(0, 0, 0, 0.3);
+      border-inline: 2px dashed rgba(255, 255, 255, 0.16);
+    }
+
+    /* winch cable + rattling cage, pinned mid-viewport */
+    .cable {
+      position: fixed; left: 50%; top: 0; z-index: 6;
+      height: calc(50% - 30px); width: 3px; margin-left: -1.5px;
+      background: repeating-linear-gradient(180deg,
+        rgba(244, 240, 255, 0.4) 0 9px, rgba(244, 240, 255, 0.08) 9px 18px);
+      pointer-events: none;
+    }
+    .avatar {
+      position: fixed; left: 50%; top: 50%; z-index: 7;
+      transform: translate(-50%, -50%); pointer-events: none;
+    }
+    .cage {
+      width: 46px; height: 58px;
+      border: 3px solid rgba(244, 240, 255, 0.55);
+      border-radius: 10px;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 8px, rgba(255, 255, 255, 0.09) 8px 10px),
+        rgba(0, 0, 0, 0.38);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* HUD */
+    .hud {
+      position: fixed; top: 64px; right: 10px; z-index: 30;
+      display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-end;
+    }
+    .hud .gstat {
+      background: rgba(12, 7, 20, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .hint {
+      position: fixed; bottom: 16px; left: 50%; z-index: 30;
+      translate: -50% 0;
+      color: var(--text-dim); font-size: 0.9rem;
+      background: rgba(12, 7, 20, 0.72);
+      border: 2px solid var(--line); border-radius: 999px;
+      padding: 0.45rem 1.05rem;
+      pointer-events: none; white-space: nowrap;
+      transition: opacity 0.6s;
+    }
+
+    /* milestone cards */
+    .card {
+      position: absolute; z-index: 8;
+      width: min(340px, 38vw);
+      transform: translateY(-50%);
+      background: rgba(12, 7, 20, 0.78);
+      border: 2px solid var(--line); border-radius: 18px;
+      padding: 1rem 1.15rem;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    }
+    .card--l { right: calc(50% + var(--shaftW) / 2 + 22px); }
+    .card--r { left: calc(50% + var(--shaftW) / 2 + 22px); }
+    .card::before {
+      content: ''; position: absolute; top: 50%; width: 22px; height: 0;
+      border-top: 2px dashed var(--line);
+    }
+    .card--l::before { left: 100%; }
+    .card--r::before { right: 100%; }
+    .card--c {
+      left: 50%; right: auto; transform: translate(-50%, -50%);
+      width: min(460px, 90vw); text-align: center;
+    }
+    .card--c::before { display: none; }
+    .card__depth {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+      color: var(--accent); font-variant-numeric: tabular-nums;
+      margin-bottom: 0.3rem;
+    }
+    .card__title { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .card__fact { font-size: 0.92rem; color: var(--text-dim); line-height: 1.45; }
+
+    /* small centered banner notes */
+    .note {
+      position: absolute; z-index: 8; left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(440px, 88vw); text-align: center;
+      font-size: 0.85rem; color: var(--text-dim); line-height: 1.4;
+      background: rgba(12, 7, 20, 0.7);
+      border: 2px dashed rgba(253, 186, 116, 0.5); border-radius: 14px;
+      padding: 0.7rem 1rem;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* finale certificate */
+    .card--finale {
+      width: min(560px, 92vw);
+      border: 3px dashed var(--accent);
+      background: rgba(12, 7, 20, 0.86);
+      padding: 1.6rem 1.4rem 1.5rem;
+    }
+    .finale__emoji { font-size: 3.2rem; margin-bottom: 0.4rem; }
+    .card--finale .card__title { font-size: 1.7rem; color: var(--accent); }
+    .finale__stats { margin-top: 0.7rem; font-size: 0.85rem; color: var(--text-dim); }
+    .finale__stats b { color: var(--accent); }
+    .finale__records { margin-top: 0.35rem; font-size: 0.8rem; color: var(--text-dim); font-style: italic; }
+    .finale__btns { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.1rem; }
+    .finale__btns a.gbtn { text-decoration: none; display: inline-flex; align-items: center; }
+
+    /* decorations */
+    .deco {
+      position: absolute; z-index: 4;
+      transform: translate(-50%, -50%);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      pointer-events: none;
+    }
+    .deco small {
+      font-size: 0.68rem; color: var(--text-dim);
+      background: rgba(12, 7, 20, 0.55);
+      padding: 0.1rem 0.5rem; border-radius: 999px; white-space: nowrap;
+    }
+    .seam {
+      position: absolute; z-index: 4; left: 50%;
+      width: 200px; height: 10px;
+      transform: translate(-50%, -50%) rotate(-7deg);
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #fcd34d, #b45309, #fcd34d, transparent);
+      opacity: 0.8;
+      box-shadow: 0 0 18px rgba(252, 211, 77, 0.35);
+      pointer-events: none;
+    }
+    .bubble {
+      position: absolute; z-index: 4;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #ffe0b0, #fb923c 55%, rgba(251, 146, 60, 0) 78%);
+      opacity: 0.5; pointer-events: none;
+    }
+
+    /* decorative motion only when the visitor is fine with it */
+    @media (prefers-reduced-motion: no-preference) {
+      .card, .note { opacity: 0; translate: 0 26px; transition: opacity 0.55s ease, translate 0.55s ease; }
+      .card.is-in, .note.is-in { opacity: 1; translate: 0 0; }
+      .hint { animation: bob 1.5s ease-in-out infinite; }
+      @keyframes bob { 50% { translate: -50% -6px; } }
+      .shimmer { animation: waver 2.6s ease-in-out infinite alternate; }
+      @keyframes waver { from { transform: scaleY(1); } to { transform: scaleY(1.07) translateY(-8px); } }
+      .bubble { opacity: 0; animation: rise 4.5s ease-in infinite; }
+      @keyframes rise {
+        0%   { translate: 0 46px; scale: 0.5; opacity: 0; }
+        25%  { opacity: 0.85; }
+        100% { translate: 0 -70px; scale: 1.05; opacity: 0; }
+      }
+    }
+
+    @media (max-width: 680px) {
+      .card { left: 50%; right: auto; transform: translate(-50%, -50%); width: min(420px, 90vw); }
+      .card::before { display: none; }
+      .card__title { font-size: 1.05rem; }
+      .hud { top: 60px; right: 8px; }
+      .hud .gstat { font-size: 0.78rem; padding: 0.3rem 0.7rem; }
+      .hint { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="gamebar">
+    <a href="../">← playground</a>
+    <span class="gamebar__title">🌋 Descent</span>
+    <a href="https://sagiruthvik.github.io/portfolio/" target="_blank" rel="noopener" title="Who made this?">portfolio ↗</a>
+  </header>
+
+  <div class="dbg" id="bg" aria-hidden="true"></div>
+  <div class="shimmer" id="shimmer" aria-hidden="true"></div>
+
+  <div class="hud">
+    <span class="gstat">🕳️ depth <b id="depth">0 m</b></span>
+    <span class="gstat">🌡️ <b id="temp">12 °C</b></span>
+  </div>
+
+  <div class="cable" aria-hidden="true"></div>
+  <div class="avatar" aria-hidden="true"><div class="cage" id="cage"><span id="face">🧍</span></div></div>
+  <div class="hint" id="hint">⬇ scroll to descend — 6,371 km to go ⬇</div>
+
+  <main class="borehole" id="borehole">
+    <div class="shaft" aria-hidden="true"></div>
+  </main>
+
+  <script type="module" src="/src/games/descent.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wordfall · Ruthvik's Playground</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⌨️</text></svg>" />
+  <style>
+    :root { --accent: #c4b5fd; }
+  </style>
+</head>
+<body>
+  <header class="gamebar">
+    <a href="../">← playground</a>
+    <span class="gamebar__title">⌨️ Wordfall</span>
+    <a href="https://sagiruthvik.github.io/portfolio/" target="_blank" rel="noopener" title="Who made this?">portfolio ↗</a>
+  </header>
+  <div class="gamehud">
+    <p class="gamehud__hint">Words are falling. Type them before they hit the ground — your keyboard is the only defence.</p>
+    <div class="gamehud__controls">
+      <span class="gstat">score <b id="score">0</b></span>
+      <span class="gstat">best <b id="best">0</b></span>
+      <span class="gstat" id="lives">❤️❤️❤️</span>
+    </div>
+  </div>
+  <main class="gamestage">
+    <canvas id="game"></canvas>
+    <div class="goverlay" id="overlay">
+      <h2>⌨️ Wordfall</h2>
+      <p>Type the falling words to zap them out of the sky. Three misses and it's over. Speed ramps up — so will your heart rate.</p>
+      <p><b>Press any key to start</b></p>
+      <p id="touchNote" style="font-size:0.85rem; opacity:0.7">(needs a physical keyboard — sorry, phone friends)</p>
+    </div>
+  </main>
+  <script type="module" src="/src/games/wordfall.js"></script>
+</body>
+</html>

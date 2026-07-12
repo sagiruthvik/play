@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elements · Ruthvik's Playground</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧪</text></svg>" />
+  <style>
+    :root { --accent: #5eead4; }
+    .pal { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .pal::before {
+      content: '';
+      width: 0.62em; height: 0.62em; flex: none;
+      border-radius: 50%;
+      background: var(--c);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--c) 70%, transparent);
+    }
+    .sep {
+      width: 2px; height: 1.5rem; flex: none;
+      background: var(--line); border-radius: 2px;
+    }
+    .gamestage canvas {
+      touch-action: none;
+      cursor: crosshair;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+  <header class="gamebar">
+    <a href="../">← playground</a>
+    <span class="gamebar__title">🧪 Elements</span>
+    <a href="https://sagiruthvik.github.io/portfolio/" target="_blank" rel="noopener" title="Who made this?">portfolio ↗</a>
+  </header>
+  <div class="gamehud">
+    <p class="gamehud__hint">Paint pixels, play god. Sand piles, water flows, plants slurp, fire has zero chill. Drag on the canvas below.</p>
+    <div class="gamehud__controls">
+      <button class="gbtn pal is-on" data-el="sand"  style="--c:#e8c67e" title="falls, piles up, judges nobody">🏜️ sand</button>
+      <button class="gbtn pal" data-el="water" style="--c:#3b82f6" title="wet, flows sideways, lets sand sink">💧 water</button>
+      <button class="gbtn pal" data-el="stone" style="--c:#6a7080" title="extremely sedentary">🪨 stone</button>
+      <button class="gbtn pal" data-el="plant" style="--c:#42b25a" title="drinks water, makes more plant">🌱 plant</button>
+      <button class="gbtn pal" data-el="fire"  style="--c:#ff9b3d" title="eats plants, hates water, dies young">🔥 fire</button>
+      <button class="gbtn pal" data-el="steam" style="--c:#a4aec6" title="water's gap year">💨 steam</button>
+      <button class="gbtn pal" data-el="erase" style="--c:#f4f0ff" title="ctrl+z but round">🧽 eraser</button>
+      <span class="sep"></span>
+      <label title="how big of a god are you">🖌️ brush
+        <input type="range" id="brush" min="1" max="12" value="3" />
+        <b id="brushVal">3</b>
+      </label>
+      <button class="gbtn" id="pauseBtn" title="freeze time itself">⏸ pause</button>
+      <button class="gbtn" id="clearBtn" title="the flood, but instant">🧹 clear</button>
+      <button class="gbtn" id="seedBtn" title="generate a lil landscape">🎲 seed a world</button>
+      <span class="gstat">✨ <b id="pcount">0</b> particles · record <b id="pbest">0</b></span>
+    </div>
+  </div>
+  <main class="gamestage">
+    <canvas id="game"></canvas>
+  </main>
+  <script type="module" src="/src/games/elements.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaleido · Ruthvik's Playground</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌀</text></svg>" />
+  <style>
+    :root { --accent: #fda4af; }
+    #game { cursor: crosshair; touch-action: none; }
+    .inkwell { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .swatch {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      padding: 0; cursor: pointer;
+      transition: transform .15s, border-color .2s, box-shadow .2s;
+    }
+    .swatch:hover { transform: translateY(-2px) scale(1.1); }
+    .swatch:active { transform: scale(0.92); }
+    .swatch.is-on {
+      border-color: #fff;
+      box-shadow: 0 0 12px currentColor;
+    }
+    #inkColor {
+      width: 32px; height: 26px; padding: 0;
+      border: 2px solid var(--line); border-radius: 8px;
+      background: var(--panel); cursor: pointer;
+    }
+    #inkColor::-webkit-color-swatch-wrapper { padding: 2px; }
+    #inkColor::-webkit-color-swatch { border: none; border-radius: 5px; }
+    #inkColor::-moz-color-swatch { border: none; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <header class="gamebar">
+    <a href="../">← playground</a>
+    <span class="gamebar__title">🌀 Kaleido</span>
+    <a href="https://sagiruthvik.github.io/portfolio/" target="_blank" rel="noopener" title="Who made this?">portfolio ↗</a>
+  </header>
+  <div class="gamehud">
+    <p class="gamehud__hint">Draw anywhere — every stroke is mirrored into instant symmetry. Rainbow ink by default, or pick your own poison.</p>
+    <div class="gamehud__controls">
+      <label>mirrors <input type="range" id="segs" min="4" max="20" step="2" value="10" /> <span id="segsVal">10</span></label>
+      <span class="inkwell">
+        <button class="gbtn is-on" id="rainbowBtn">🌈 rainbow</button>
+        <button class="swatch" data-c="#4cc9f0" style="background:#4cc9f0;color:#4cc9f0" title="electric blue" aria-label="ink: electric blue"></button>
+        <button class="swatch" data-c="#f472b6" style="background:#f472b6;color:#f472b6" title="hot pink" aria-label="ink: hot pink"></button>
+        <button class="swatch" data-c="#fde047" style="background:#fde047;color:#fde047" title="lemon zing" aria-label="ink: lemon zing"></button>
+        <button class="swatch" data-c="#86efac" style="background:#86efac;color:#86efac" title="minty fresh" aria-label="ink: minty fresh"></button>
+        <button class="swatch" data-c="#c4b5fd" style="background:#c4b5fd;color:#c4b5fd" title="lilac haze" aria-label="ink: lilac haze"></button>
+        <input type="color" id="inkColor" value="#4cc9f0" title="mix your own ink" aria-label="custom ink colour" />
+      </span>
+      <button class="gbtn is-on" id="fadeBtn">dreamy fade</button>
+      <button class="gbtn" id="saveBtn">💾 save png</button>
+      <button class="gbtn" id="clearBtn">clear</button>
+    </div>
+  </div>
+  <main class="gamestage">
+    <canvas id="game"></canvas>
+  </main>
+  <script type="module" src="/src/games/kaleido.js"></script>
+</body>
+</html>

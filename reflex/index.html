@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reflex · Ruthvik's Playground</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>" />
+  <style>
+    :root { --accent: #fde047; }
+    #arena {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1.1rem; text-align: center;
+      cursor: pointer; user-select: none;
+      -webkit-user-select: none;
+      padding: 1.5rem;
+      transition: background .12s;
+    }
+    #arena .big-emoji { font-size: clamp(3.5rem, 10vw, 6rem); line-height: 1; }
+    #arena h2 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 700; }
+    #arena p { color: var(--text-dim); font-size: 1.05rem; max-width: 420px; }
+    #arena .ms {
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      font-weight: 700; font-variant-numeric: tabular-nums;
+    }
+    #arena.state-wait { background: #7f1d1d; }
+    #arena.state-wait p, #arena.state-wait h2 { color: #fecaca; }
+    #arena.state-go { background: #14532d; }
+    #arena.state-go h2 { color: #bbf7d0; }
+    .rounds { display: flex; gap: 0.5rem; }
+    .rounds span {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+    .rounds span.done { background: var(--accent); border-color: var(--accent); }
+    .rating { font-size: 1.3rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="gamebar">
+    <a href="../">← playground</a>
+    <span class="gamebar__title">⚡ Reflex</span>
+    <a href="https://sagiruthvik.github.io/portfolio/" target="_blank" rel="noopener" title="Who made this?">portfolio ↗</a>
+  </header>
+  <div class="gamehud">
+    <p class="gamehud__hint">Wait for green, then click as fast as humanly (or inhumanly) possible. Five rounds.</p>
+    <div class="gamehud__controls">
+      <span class="gstat">best avg <b id="best">—</b></span>
+    </div>
+  </div>
+  <main class="gamestage">
+    <div id="arena"></div>
+  </main>
+  <script type="module" src="/src/games/reflex.js"></script>
+</body>
+</html>
