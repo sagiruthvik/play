@@ -8,9 +8,11 @@
   <style>
     :root { --accent: #fdba74; --shaftW: clamp(56px, 9vw, 92px); }
 
-    /* this page scrolls: undo the app-shell layout from shared.css */
-    html { background: #0b1026; height: auto; }
-    body { overflow-y: auto; overflow-x: hidden; display: block; height: auto; min-height: 100vh; }
+    /* this page scrolls: undo the app-shell layout from shared.css.
+       ':root'/':root body' outrank shared.css's 'html'/'body' rules, which the
+       production build loads AFTER this inline style block. */
+    :root { background: #0b1026; height: auto; }
+    :root body { overflow-y: auto; overflow-x: hidden; display: block; height: auto; min-height: 100vh; }
     .gamebar {
       position: sticky; top: 0;
       background: rgba(8, 6, 16, 0.55);

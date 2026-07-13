@@ -8,10 +8,12 @@
   <style>
     :root { --accent: #86efac; }
 
-    /* this page scrolls */
-    body {
+    /* this page scrolls. ':root'/':root body' outrank shared.css's rules,
+       which the production build loads AFTER this inline style block. */
+    :root { height: auto; }
+    :root body {
       overflow-y: auto; overflow-x: hidden;
-      display: block; height: auto; min-height: 100%;
+      display: block; height: auto; min-height: 100vh;
     }
 
     .topstick {
