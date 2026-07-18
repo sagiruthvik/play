@@ -31,4 +31,4 @@ Pushing to `main` triggers the GitHub Actions workflow which builds and deploys 
 
 ## Sister site
 
-The serious half lives at [sagiruthvik.github.io/portfolio](https://sagiruthvik.github.io/portfolio/) ([repo](https://github.com/sagiruthvik/portfolio)).
+The serious half lives at [sagiruthvik.github.io](https://sagiruthvik.github.io/) ([repo](https://github.com/sagiruthvik/sagiruthvik.github.io)).
